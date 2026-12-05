@@ -1,0 +1,26 @@
+public class School {
+
+    // School Information 
+    String schoolName;
+    String address;
+    String telephone;
+    String email;
+    String schoolType;
+    String motto;
+    String academicYear;
+
+    public void displaySchoolInformation() {
+
+        System.out.println("SCHOOL INFORMATION");
+        System.out.println("---------------------------");
+        System.out.println("School Name: " + schoolName);
+        System.out.println("Address: " + address);
+        System.out.println("Telephone: " + telephone);
+        System.out.println("Email: " + email);
+        System.out.println("School Type: " + schoolType);
+        System.out.println("Motto: " + motto);
+        System.out.println("Academic Year: " + academicYear);
+
+    }
+}
+
