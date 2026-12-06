@@ -8,6 +8,8 @@ public class School {
     String schoolType;
     String motto;
     String academicYear;
+    String principalName;
+    int numberOfStudents; 
 
     public void displaySchoolInformation() {
 
@@ -20,6 +22,8 @@ public class School {
         System.out.println("School Type: " + schoolType);
         System.out.println("Motto: " + motto);
         System.out.println("Academic Year: " + academicYear);
+        System.out.println("Principal: " + principalName);
+        System.out.print("Number of Students: " + numberOfStudents);
 
     }
 }
