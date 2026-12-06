@@ -9,7 +9,11 @@ public class School {
     String motto;
     String academicYear;
     String principalName;
+<<<<<<< HEAD
     public int numberOfStudents; 
+=======
+    int numberOfStudents; 
+>>>>>>> 6bdabd7 (student class)
 
     public void displaySchoolInformation() {
 
@@ -23,7 +27,11 @@ public class School {
         System.out.println("Motto: " + motto);
         System.out.println("Academic Year: " + academicYear);
         System.out.println("Principal: " + principalName);
+<<<<<<< HEAD
         System.out.println("Number of Students: " + numberOfStudents);
+=======
+        System.out.print("Number of Students: " + numberOfStudents);
+>>>>>>> 6bdabd7 (student class)
 
     }
 }
