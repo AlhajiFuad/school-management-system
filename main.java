@@ -21,8 +21,23 @@ class Main {
       mySchool.schoolType = "Senior High School";
       mySchool.motto = "Knowledge is Power";
       mySchool.academicYear = "2026/2027";
+      mySchool.principalName = "Alhaji";
+      mySchool.numberOfStudents = 1000;
 
       // Display school information
       mySchool.displaySchoolInformation();
+
+      Student student1 = new Student();
+
+      student1.studentId = 1001;
+      student1.fullName = "John Mensah";
+      student1.age = 16;
+      student1.gender = "Male";
+      student1.studentClass = "SHS 1";
+      student1.address = "Accra";
+      student1.guardianName = "Mr Mensah";
+      student1.guardianPhone = "0241234567";
+
+      student1.displayStudentInformation();
    }
 }
