@@ -1,15 +1,15 @@
 public class School {
 
     // School Information 
-    String schoolName;
-    String address;
+    public String schoolName;
+    public String address;
     String telephone;
     String email;
     String schoolType;
     String motto;
     String academicYear;
     String principalName;
-    int numberOfStudents; 
+    public int numberOfStudents; 
 
     public void displaySchoolInformation() {
 
