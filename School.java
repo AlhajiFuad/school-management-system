@@ -23,7 +23,7 @@ public class School {
         System.out.println("Motto: " + motto);
         System.out.println("Academic Year: " + academicYear);
         System.out.println("Principal: " + principalName);
-        System.out.print("Number of Students: " + numberOfStudents);
+        System.out.println("Number of Students: " + numberOfStudents);
 
     }
 }
