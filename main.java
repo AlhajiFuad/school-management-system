@@ -4,15 +4,18 @@ import java.util.Scanner;
 class Main {
 
    public static void main(String[] var0) {
+
       Scanner scanner = new Scanner(System.in);
       int choice;
+
+      Student stu1 = new Student("STU001", "Christian Opoku", 24, "Male", "JHS 3");
 
       welcome();
 
       do {
 
-      choice = displayMenu(scanner);
-      processChoice(choice);
+         choice = displayMenu(scanner);
+         processChoice(choice, scanner);
 
       } while (choice != 9);
 
@@ -50,15 +53,50 @@ class Main {
       System.out.println("==============================");
 
       System.out.print("Enter your choice: ");
-      return scanner.nextInt();
+      return getValidChoice(scanner);
    }
 
-   static void processChoice(int choice) {
+   static void processChoice(int choice, Scanner scanner) {
 
       switch (choice) {
          case 1:
-            System.out.println("STUDENT MANAGEMENT SELECTED!");
+            // System.out.println("STUDENT MANAGEMENT SELECTED!");
+            int studentChoice;
+            do {
+               studentChoice = studentMenu(scanner);
+
+               switch (studentChoice) {
+
+                  case 1:
+                     System.out.println("REGISTER STUDENT SELECTED!");
+                     break;
+
+                  case 2:
+                     System.out.println("VIEW ALL STUDENTS SELECTED!");
+                     break;
+
+                  case 3:
+                     System.out.println("SEARCH STUDENT SELECTED!");
+                     break;
+
+                  case 4:
+                     System.out.println("UPDATE STUDENT SELECTED!");
+                     break;
+
+                  case 5:
+                     System.out.println("DELETE STUDENT SELECTED!");
+                     break;
+
+                  case 6:
+                     System.out.println("Returning to Main Menu...");
+                     break;
+
+                  default:
+                     System.out.println("Invalid Choice!");
+               }
+            } while (studentChoice != 6);
             break;
+
          case 2:
             System.out.println("TEACHER MANAGEMENT SELECTED!");
             break;
@@ -87,5 +125,33 @@ class Main {
             System.out.println("Invalid Choice!");
       }
 
+   }
+
+   static int studentMenu(Scanner scanner) {
+
+      System.out.println("==============================");
+      System.out.println("    STUDENT MANAGEMENT");
+      System.out.println("==============================");
+      System.out.println();
+      System.out.println("1. Register Student");
+      System.out.println("2. View All Students");
+      System.out.println("3. Search Student");
+      System.out.println("4. Update Student");
+      System.out.println("5. Delete Student");
+      System.out.println("6. Back to Main Menu");
+      System.out.println("==============================");
+
+      System.out.print("Enter your choice: ");
+      return getValidChoice(scanner);
+   }
+
+   static int getValidChoice(Scanner scanner) {
+
+      while (!scanner.hasNextInt()) {
+         System.out.println("Invalid input! Please enter a number.");
+         scanner.next();
+         System.out.print("Enter your choice: ");
+      }
+      return scanner.nextInt();
    }
 }
