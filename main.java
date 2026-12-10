@@ -53,7 +53,7 @@ class Main {
       System.out.println("==============================");
 
       System.out.print("Enter your choice: ");
-      return getValidChoice(scanner);
+      return getValidChoice(scanner, 1, 9);
    }
 
    static void processChoice(int choice, Scanner scanner) {
@@ -142,16 +142,26 @@ class Main {
       System.out.println("==============================");
 
       System.out.print("Enter your choice: ");
-      return getValidChoice(scanner);
+      return getValidChoice(scanner, 1, 6);
    }
 
-   static int getValidChoice(Scanner scanner) {
+   static int getValidChoice(Scanner scanner, int min, int max) {
 
-      while (!scanner.hasNextInt()) {
-         System.out.println("Invalid input! Please enter a number.");
-         scanner.next();
+      int choice;
+      while (true) {
+         if (!scanner.hasNextInt()) {
+            System.out.println("Invalid input! Please enter a number.");
+            scanner.next();
+            System.out.print("Enter your choice: ");
+         } else {
+            choice = scanner.nextInt();
+            if (choice >= min && choice <= max) {
+               return choice;
+            }
+            System.out.println("Invalid choice! Select between " + min + " and " + max + ".");
+         }
          System.out.print("Enter your choice: ");
+
       }
-      return scanner.nextInt();
    }
 }
