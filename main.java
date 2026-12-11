@@ -68,7 +68,8 @@ class Main {
                switch (studentChoice) {
 
                   case 1:
-                     System.out.println("REGISTER STUDENT SELECTED!");
+                     registerStudent(scanner);
+                     // System.out.println("REGISTER STUDENT SELECTED!");
                      break;
 
                   case 2:
@@ -163,5 +164,36 @@ class Main {
          System.out.print("Enter your choice: ");
 
       }
+   }
+
+   static Student registerStudent(Scanner scanner) {
+
+      System.out.println("\\n===== REGISTER STUDENT =====");
+
+      System.out.println("Enter Student ID: ");
+      String studentId = scanner.next();
+
+      scanner.nextLine();
+      System.out.println("Enter Full Name: ");
+      String fullName = scanner.nextLine();
+
+      System.out.println("Enter age: ");
+      int age = scanner.nextInt();
+
+      scanner.nextLine();
+
+      System.out.println("Enter Gender: ");
+      String gender = scanner.nextLine();
+
+      System.out.println("Enter Class: ");
+      String studentClass = scanner.nextLine();
+
+      Student student = new Student(studentId, fullName, age, gender, studentClass);
+
+      System.out.println("\nStudent registered successfully!");
+
+      student.displayStudentInformation();
+
+      return student;
    }
 }

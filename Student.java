@@ -11,7 +11,7 @@ public class Student {
     // String guardianName;
     // String guardianPhone;
 
-    Student(String studentId, String fullName, int age, String gender, String studentClass) {
+    public Student(String studentId, String fullName, int age, String gender, String studentClass) {
         this.studentId = studentId;
         this.fullName = fullName;
         this.age = age;
