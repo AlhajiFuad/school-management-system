@@ -1,14 +1,17 @@
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 class Main {
+
+   static ArrayList<Student> students = new ArrayList<>();
 
    public static void main(String[] var0) {
 
       Scanner scanner = new Scanner(System.in);
       int choice;
 
-      Student stu1 = new Student("STU001", "Christian Opoku", 24, "Male", "JHS 3");
+      // Student stu1 = new Student("STU001", "Christian Opoku", 24, "Male", "JHS 3");
 
       welcome();
 
@@ -73,11 +76,13 @@ class Main {
                      break;
 
                   case 2:
-                     System.out.println("VIEW ALL STUDENTS SELECTED!");
+                     viewAllStudents();
+                     // System.out.println("VIEW ALL STUDENTS SELECTED!");
                      break;
 
                   case 3:
-                     System.out.println("SEARCH STUDENT SELECTED!");
+                     searchStudent(scanner);
+                     // System.out.println("SEARCH STUDENT SELECTED!");
                      break;
 
                   case 4:
@@ -168,7 +173,7 @@ class Main {
 
    static Student registerStudent(Scanner scanner) {
 
-      System.out.println("\\n===== REGISTER STUDENT =====");
+      System.out.println("\n===== REGISTER STUDENT =====");
 
       System.out.println("Enter Student ID: ");
       String studentId = scanner.next();
@@ -178,7 +183,7 @@ class Main {
       String fullName = scanner.nextLine();
 
       System.out.println("Enter age: ");
-      int age = scanner.nextInt();
+      int age = Integer.parseInt(scanner.nextLine());
 
       scanner.nextLine();
 
@@ -190,10 +195,50 @@ class Main {
 
       Student student = new Student(studentId, fullName, age, gender, studentClass);
 
+      students.add(student);
+
       System.out.println("\nStudent registered successfully!");
 
       student.displayStudentInformation();
 
       return student;
    }
+
+   static void viewAllStudents() {
+
+      if (students.isEmpty()) {
+         System.out.println("No students registered yet!");
+      } else {
+         System.out.println("\n===== ALL STUDENTS =====");
+         for (Student student : students) {
+            student.displayStudentInformation();
+         }
+      }
+   }
+
+   static void searchStudent(Scanner scanner) {
+
+      System.out.println("\n===== SEARCH STUDENT =====");
+      System.out.print("Enter Student ID: ");
+      scanner.nextLine();
+      String searchId = scanner.nextLine();
+
+      boolean found = false;
+
+      for (Student student : students) {
+
+         if (student.getStudentId().equalsIgnoreCase(searchId)) {
+            student.displayStudentInformation();
+            found = true;
+            break;
+
+         }
+      }
+
+      if (!found) {
+         System.out.println("Student not found!");
+      }
+
+   }
+
 }
