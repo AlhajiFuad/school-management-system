@@ -86,7 +86,8 @@ class Main {
                      break;
 
                   case 4:
-                     System.out.println("UPDATE STUDENT SELECTED!");
+                     updateStudent(scanner);
+                     // System.out.println("UPDATE STUDENT SELECTED!");
                      break;
 
                   case 5:
@@ -239,6 +240,49 @@ class Main {
          System.out.println("Student not found!");
       }
 
+   }
+   public static void updateStudent(Scanner scanner) {
+       
+      scanner.nextLine();
+      System.out.println("Enter Student ID to update: ");
+      String searchId = scanner.nextLine();
+
+      boolean found = false;
+
+      for (Student student : students) {
+          
+         if (student.getStudentId().equalsIgnoreCase(searchId)) {
+            found = true;
+            System.out.println("\n--- Current Student Details ---");
+            student.displayStudentInformation();
+
+            System.out.println("\nEnter New Details");
+
+            System.out.println("Enter new full name: ");
+            String name = scanner.nextLine();
+
+            System.out.println("Enter new age: ");
+            int age = Integer.parseInt(scanner.nextLine());
+
+            System.out.println("Enter new gender: ");
+            String gender = scanner.nextLine();
+
+            System.out.println("Enter new class: ");
+            String studentClass = scanner.nextLine();
+
+            student.setFullName(name);
+            student.setAge(age);
+            student.setGender(gender);
+            student.setStudentClass(studentClass);
+
+            System.out.println("\nStudent updated successfully!");
+            
+            break;
+         } 
+      }
+      if (!found) {
+         System.out.println("Student not found!");
+      }
    }
 
 }
