@@ -91,7 +91,8 @@ class Main {
                      break;
 
                   case 5:
-                     System.out.println("DELETE STUDENT SELECTED!");
+                     deleteStudent(scanner);
+                     // System.out.println("DELETE STUDENT SELECTED!");
                      break;
 
                   case 6:
@@ -300,8 +301,8 @@ class Main {
             student.displayStudentInformation();
             System.out.println("\nAre you sure you want to delete this student? (yes/no): ");
             String confirm = scanner.nextLine();
-            if (confirm.equalsIgnoreCase("Yes")) {
-               students.remove(student);
+            if (confirm.equalsIgnoreCase("yes")) {
+               students.remove(student);     // modifying the student(arr) in a loop can be risky
                System.out.println("\nStudent deleted successfully!");
                break;
             } else {
@@ -315,5 +316,6 @@ class Main {
          System.out.println("\nStudent not found");
       }
    }
+
 
 }
