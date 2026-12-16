@@ -15,6 +15,7 @@ public class Teacher {
         this.gender = gender;
         this.subject = subject;
         this.phoneNumber = phoneNumber;
-        
+
     }
+    
 }
