@@ -106,7 +106,19 @@ class Main {
             break;
 
          case 2:
-            System.out.println("TEACHER MANAGEMENT SELECTED!");
+            int teacherChoice;
+            do {
+               teacherChoice = teacherMenu(scanner);
+
+               switch (teacherChoice) {
+                  case 1:
+                     System.out.println("yet to be implemented");
+                     break;
+                  default:
+                     System.out.println("yet to work on");
+               }
+            } while (teacherChoice != 6);
+            // System.out.println("TEACHER MANAGEMENT SELECTED!");
             break;
          case 3:
             System.out.println("CLASS MANAGEMENT SELECTED!");
@@ -157,17 +169,21 @@ class Main {
 
       int choice;
       while (true) {
-         if (!scanner.hasNextInt()) {
-            System.out.println("Invalid input! Please enter a number.");
-            scanner.next();
-            System.out.print("Enter your choice: ");
-         } else {
-            choice = scanner.nextInt();
+         String input = scanner.nextLine();
+
+         try {
+            choice = Integer.parseInt(input);
+
             if (choice >= min && choice <= max) {
                return choice;
             }
+            
             System.out.println("Invalid choice! Select between " + min + " and " + max + ".");
+
+         } catch (NumberFormatException e) {
+            System.out.println("Invalid input! Please enter a number.");
          }
+
          System.out.print("Enter your choice: ");
 
       }
@@ -178,16 +194,13 @@ class Main {
       System.out.println("\n===== REGISTER STUDENT =====");
 
       System.out.println("Enter Student ID: ");
-      String studentId = scanner.next();
+      String studentId = scanner.nextLine();
 
-      scanner.nextLine();
       System.out.println("Enter Full Name: ");
       String fullName = scanner.nextLine();
 
       System.out.println("Enter age: ");
       int age = Integer.parseInt(scanner.nextLine());
-
-      scanner.nextLine();
 
       System.out.println("Enter Gender: ");
       String gender = scanner.nextLine();
@@ -302,7 +315,7 @@ class Main {
             System.out.println("\nAre you sure you want to delete this student? (yes/no): ");
             String confirm = scanner.nextLine();
             if (confirm.equalsIgnoreCase("yes")) {
-               students.remove(student);     // modifying the student(arr) in a loop can be risky
+               students.remove(student); // modifying the student(arr) in a loop can be risky
                System.out.println("\nStudent deleted successfully!");
                break;
             } else {
@@ -317,8 +330,21 @@ class Main {
       }
    }
 
-   public static void teacherMenu() {
-       
+   static public int teacherMenu(Scanner scanner) {
+
+      System.out.println("==============================");
+      System.out.println("    TEACHER MANAGEMENT");
+      System.out.println("==============================");
+      System.out.println();
+      System.out.println("1. Register Teacher");
+      System.out.println("2. View All Teachers");
+      System.out.println("3. Search Teacher");
+      System.out.println("4. Update Teacher");
+      System.out.println("5. Delete Teacher");
+      System.out.println("6. Back to Main Menu");
+      System.out.println("==============================");
+      System.out.print("Enter your choice: ");
+      return getValidChoice(scanner, 1, 6);
    }
 
 }
