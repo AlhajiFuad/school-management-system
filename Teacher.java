@@ -78,7 +78,8 @@ public class Teacher {
         System.out.println("Age: " + age);
         System.out.println("Gender: " + gender);
         System.out.println("Subject: " + subject);
-        System.out.println("Phone Number: " + phoneNumber);
+        System.out.println("Phone Number: " + phoneNumber + "\n");
+
     }
 
 }

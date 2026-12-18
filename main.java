@@ -5,6 +5,7 @@ import java.util.Scanner;
 class Main {
 
    static ArrayList<Student> students = new ArrayList<>();
+   static ArrayList<Teacher> teachers = new ArrayList<>();
 
    public static void main(String[] var0) {
 
@@ -177,7 +178,7 @@ class Main {
             if (choice >= min && choice <= max) {
                return choice;
             }
-            
+
             System.out.println("Invalid choice! Select between " + min + " and " + max + ".");
 
          } catch (NumberFormatException e) {
@@ -345,6 +346,36 @@ class Main {
       System.out.println("==============================");
       System.out.print("Enter your choice: ");
       return getValidChoice(scanner, 1, 6);
+   }
+   static Teacher registerTeacher(Scanner scanner) {
+       System.out.println("\n===== REGISTER TEACHER =====");
+
+      System.out.println("Enter Student ID: ");
+      String teacherId = scanner.nextLine();
+
+      System.out.println("Enter Full Name: ");
+      String fullName = scanner.nextLine();
+
+      System.out.println("Enter age: ");
+      int age = Integer.parseInt(scanner.nextLine());
+
+      System.out.println("Enter Gender: ");
+      String gender = scanner.nextLine();
+
+      System.out.println("Enter Subject: ");
+      String subject = scanner.nextLine();
+
+      System.out.println("Enter Phone Number");
+      String phoneNember = scanner.nextLine();
+
+      Teacher teacher = new Teacher(teacherId, fullName, age, gender, subject, phoneNember);
+      teachers.add(teacher);
+
+      System.out.println("\nTeacher registered successfully!");
+
+      teacher.displayTeacherInformation();
+      
+      return teacher;
    }
 
 }
