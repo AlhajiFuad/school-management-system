@@ -113,7 +113,13 @@ class Main {
 
                switch (teacherChoice) {
                   case 1:
-                     System.out.println("yet to be implemented");
+                     registerTeacher(scanner);
+                     break;
+                  case 2:
+                     viewAllTeachers();
+                     break;
+                  case 3:
+                     searchTeacher(scanner);
                      break;
                   default:
                      System.out.println("yet to work on");
@@ -236,7 +242,7 @@ class Main {
 
       System.out.println("\n===== SEARCH STUDENT =====");
       System.out.print("Enter Student ID: ");
-      scanner.nextLine();
+      // scanner.nextLine();
       String searchId = scanner.nextLine();
 
       boolean found = false;
@@ -304,8 +310,8 @@ class Main {
    public static void deleteStudent(Scanner scanner) {
 
       System.out.println("\n===== DELETE STUDENT =====");
-      scanner.nextLine();
-      System.out.println("Enter Student ID to delete: ");
+      // scanner.nextLine();
+      System.out.print("Enter Student ID to delete: ");
       String deleteId = scanner.nextLine();
       boolean found = false;
 
@@ -347,10 +353,11 @@ class Main {
       System.out.print("Enter your choice: ");
       return getValidChoice(scanner, 1, 6);
    }
-   static Teacher registerTeacher(Scanner scanner) {
-       System.out.println("\n===== REGISTER TEACHER =====");
 
-      System.out.println("Enter Student ID: ");
+   static Teacher registerTeacher(Scanner scanner) {
+      System.out.println("\n===== REGISTER TEACHER =====");
+
+      System.out.println("Enter Teacher ID: ");
       String teacherId = scanner.nextLine();
 
       System.out.println("Enter Full Name: ");
@@ -374,8 +381,77 @@ class Main {
       System.out.println("\nTeacher registered successfully!");
 
       teacher.displayTeacherInformation();
-      
+
       return teacher;
+   }
+
+   static void viewAllTeachers() {
+      if (teachers.isEmpty()) {
+         System.out.println("No Teachers registered yet!");
+      } else {
+         System.out.println("\n===== ALL TEACHERS =====");
+         for (Teacher teacher : teachers) {
+            teacher.displayTeacherInformation();
+         }
+      }
+   }
+
+   static void searchTeacher(Scanner scanner) {
+      System.out.println("\n===== SEARCH TEACHER =====");
+      System.out.print("Enter Teacher ID: ");
+      String searchId = scanner.nextLine();
+
+      boolean found = false;
+      for (Teacher teacher : teachers) {
+         if (teacher.getTeacherId().equalsIgnoreCase(searchId)) {
+            teacher.displayTeacherInformation();
+            found = true;
+            break;
+         }
+      }
+      if (!found) {
+         System.out.println("Teacher not found!");
+      }
+   }
+
+   static void updateTeacher(Scanner scanner) {
+      System.out.println("Enter Teacher ID to update: ");
+      String searchId = scanner.nextLine();
+
+      boolean found = false;
+      for (Teacher teacher : teachers) {
+         if (teacher.getTeacherId().equalsIgnoreCase(searchId)) {
+            System.out.println("\n--- Current Teacher Details ---");
+            teacher.displayTeacherInformation();
+
+            System.out.println("\nEnter New Details");
+
+            System.out.print("Enter new full name: ");
+            String name = scanner.nextLine();
+
+            System.out.print("Enter new age: ");
+            int age = Integer.parseInt(scanner.nextLine());
+
+            System.out.println("Enter new gender: ");
+            String gender = scanner.nextLine();
+
+            System.out.print("Enter new subject: ");
+            String subject = scanner.nextLine();
+
+            System.out.print("Enter new phone number: ");
+            String phoneNumber = scanner.nextLine();
+
+            teacher.setFullName(name);
+            teacher.setAge(age);
+            teacher.setGender(gender);
+            teacher.setSubject(subject);
+            teacher.setPhoneNumber(phoneNumber);
+
+            System.out.println("\nTeacher updated successfully!");
+
+            break;
+         }
+      }
    }
 
 }
