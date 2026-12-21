@@ -121,8 +121,17 @@ class Main {
                   case 3:
                      searchTeacher(scanner);
                      break;
+                  case 4:
+                     updateTeacher(scanner);
+                     break;
+                  case 5:
+                     deleteTeacher(scanner);
+                     break;
+                  case 6:
+                     System.out.println("Returning to Main Menu...");
+                     break;
                   default:
-                     System.out.println("yet to work on");
+                     System.out.println("Invalid Choice!");
                }
             } while (teacherChoice != 6);
             // System.out.println("TEACHER MANAGEMENT SELECTED!");
@@ -200,19 +209,19 @@ class Main {
 
       System.out.println("\n===== REGISTER STUDENT =====");
 
-      System.out.println("Enter Student ID: ");
+      System.out.print("Enter Student ID: ");
       String studentId = scanner.nextLine();
 
-      System.out.println("Enter Full Name: ");
+      System.out.print("Enter Full Name: ");
       String fullName = scanner.nextLine();
 
-      System.out.println("Enter age: ");
+      System.out.print("Enter age: ");
       int age = Integer.parseInt(scanner.nextLine());
 
-      System.out.println("Enter Gender: ");
+      System.out.print("Enter Gender: ");
       String gender = scanner.nextLine();
 
-      System.out.println("Enter Class: ");
+      System.out.print("Enter Class: ");
       String studentClass = scanner.nextLine();
 
       Student student = new Student(studentId, fullName, age, gender, studentClass);
@@ -265,8 +274,7 @@ class Main {
 
    public static void updateStudent(Scanner scanner) {
 
-      scanner.nextLine();
-      System.out.println("Enter Student ID to update: ");
+      System.out.print("Enter Student ID to update: ");
       String searchId = scanner.nextLine();
 
       boolean found = false;
@@ -278,18 +286,18 @@ class Main {
             System.out.println("\n--- Current Student Details ---");
             student.displayStudentInformation();
 
-            System.out.println("\nEnter New Details");
+            System.out.print("\nEnter New Details");
 
-            System.out.println("Enter new full name: ");
+            System.out.print("Enter new full name: ");
             String name = scanner.nextLine();
 
-            System.out.println("Enter new age: ");
+            System.out.print("Enter new age: ");
             int age = Integer.parseInt(scanner.nextLine());
 
-            System.out.println("Enter new gender: ");
+            System.out.print("Enter new gender: ");
             String gender = scanner.nextLine();
 
-            System.out.println("Enter new class: ");
+            System.out.print("Enter new class: ");
             String studentClass = scanner.nextLine();
 
             student.setFullName(name);
@@ -319,7 +327,7 @@ class Main {
          if (student.getStudentId().equalsIgnoreCase(deleteId)) {
             found = true;
             student.displayStudentInformation();
-            System.out.println("\nAre you sure you want to delete this student? (yes/no): ");
+            System.out.print("\nAre you sure you want to delete this student? (yes/no): ");
             String confirm = scanner.nextLine();
             if (confirm.equalsIgnoreCase("yes")) {
                students.remove(student); // modifying the student(arr) in a loop can be risky
@@ -360,11 +368,25 @@ class Main {
       System.out.println("Enter Teacher ID: ");
       String teacherId = scanner.nextLine();
 
+      for (Teacher teacher : teachers) {
+         while (!teacher.getTeacherId().equalsIgnoreCase(teacherId)) {
+            System.out.println("Teacher ID already exist, use different ID.");
+            System.out.print("Enter a different Teacher ID: ");
+            teacherId = scanner.nextLine();
+         }
+      }
+
       System.out.println("Enter Full Name: ");
       String fullName = scanner.nextLine();
 
-      System.out.println("Enter age: ");
+      System.out.print("Enter age: ");
       int age = Integer.parseInt(scanner.nextLine());
+
+      while (age < 18 || age > 70) {
+         System.out.println("Age can't be " + age + ". Try again...");
+         System.out.print("Enter a valid age: ");
+         age = Integer.parseInt(scanner.nextLine());
+      }
 
       System.out.println("Enter Gender: ");
       String gender = scanner.nextLine();
@@ -373,9 +395,9 @@ class Main {
       String subject = scanner.nextLine();
 
       System.out.println("Enter Phone Number");
-      String phoneNember = scanner.nextLine();
+      String phoneNumber = scanner.nextLine();
 
-      Teacher teacher = new Teacher(teacherId, fullName, age, gender, subject, phoneNember);
+      Teacher teacher = new Teacher(teacherId, fullName, age, gender, subject, phoneNumber);
       teachers.add(teacher);
 
       System.out.println("\nTeacher registered successfully!");
@@ -421,6 +443,7 @@ class Main {
       boolean found = false;
       for (Teacher teacher : teachers) {
          if (teacher.getTeacherId().equalsIgnoreCase(searchId)) {
+            found = true;
             System.out.println("\n--- Current Teacher Details ---");
             teacher.displayTeacherInformation();
 
@@ -431,6 +454,12 @@ class Main {
 
             System.out.print("Enter new age: ");
             int age = Integer.parseInt(scanner.nextLine());
+
+            while (age < 18 || age > 70) {
+               System.out.println("Age can't be " + age + ". Try again...");
+               System.out.print("Enter a valid age: ");
+               age = Integer.parseInt(scanner.nextLine());
+            }
 
             System.out.println("Enter new gender: ");
             String gender = scanner.nextLine();
@@ -451,6 +480,38 @@ class Main {
 
             break;
          }
+      }
+      if (!found) {
+         System.out.println("Teacher not found!");
+      }
+   }
+
+   static void deleteTeacher(Scanner scanner) {
+      System.out.println("\n===== DELETE TEACHER =====");
+      // scanner.nextLine();
+      System.out.print("Enter Teacher ID to delete: ");
+      String deleteId = scanner.nextLine();
+      boolean found = false;
+
+      for (Teacher teacher : teachers) {
+         if (teacher.getTeacherId().equalsIgnoreCase(deleteId)) {
+            found = true;
+            teacher.displayTeacherInformation();
+            System.out.println("\nAre you sure you want to delete this teacher? (yes/no): ");
+            String confirm = scanner.nextLine();
+            if (confirm.equalsIgnoreCase("yes")) {
+               teachers.remove(teacher); // modifying the student(arr) in a loop can be risky
+               System.out.println("\nTeacher deleted successfully!");
+               break;
+            } else {
+               System.out.println("\nTeacher deletion cancelled!");
+               break;
+            }
+         }
+
+      }
+      if (!found) {
+         System.out.println("\nTeacher not found");
       }
    }
 
