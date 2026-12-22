@@ -7,9 +7,6 @@ public class Student {
     private int age;
     private String gender;
     private String studentClass;
-    // String address;
-    // String guardianName;
-    // String guardianPhone;
 
     public Student(String studentId, String fullName, int age, String gender, String studentClass) {
         this.studentId = studentId;
@@ -29,9 +26,6 @@ public class Student {
         System.out.println("Age: " + age);
         System.out.println("Gender: " + gender);
         System.out.println("Class: " + studentClass);
-        // System.out.println("Address: " + address);
-        // System.out.println("Guardian: " + guardianName);
-        // System.out.println("Guardian Phone: " + guardianPhone);
 
     }
 

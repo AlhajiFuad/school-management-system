@@ -367,14 +367,21 @@ class Main {
 
       System.out.println("Enter Teacher ID: ");
       String teacherId = scanner.nextLine();
+      boolean exists;
+      
+      do { 
+          exists = false;
 
-      for (Teacher teacher : teachers) {
-         while (!teacher.getTeacherId().equalsIgnoreCase(teacherId)) {
-            System.out.println("Teacher ID already exist, use different ID.");
-            System.out.print("Enter a different Teacher ID: ");
-            teacherId = scanner.nextLine();
+         for (Teacher teacher : teachers) {
+            if (teacher.getTeacherId().equalsIgnoreCase(teacherId)) {
+               exists = true;
+               System.out.println("Teacher ID already exist, use different ID.");
+               System.out.print("Enter a different Teacher ID: ");
+               teacherId = scanner.nextLine();
+               break;
+            }
          }
-      }
+      } while (exists);
 
       System.out.println("Enter Full Name: ");
       String fullName = scanner.nextLine();
@@ -492,6 +499,8 @@ class Main {
       System.out.print("Enter Teacher ID to delete: ");
       String deleteId = scanner.nextLine();
       boolean found = false;
+      boolean confirmed = false;
+      Teacher deleteTeacher = null;
 
       for (Teacher teacher : teachers) {
          if (teacher.getTeacherId().equalsIgnoreCase(deleteId)) {
@@ -500,18 +509,20 @@ class Main {
             System.out.println("\nAre you sure you want to delete this teacher? (yes/no): ");
             String confirm = scanner.nextLine();
             if (confirm.equalsIgnoreCase("yes")) {
-               teachers.remove(teacher); // modifying the student(arr) in a loop can be risky
-               System.out.println("\nTeacher deleted successfully!");
-               break;
-            } else {
-               System.out.println("\nTeacher deletion cancelled!");
+               deleteTeacher = teacher;
+               confirmed = true;
                break;
             }
          }
 
       }
-      if (!found) {
-         System.out.println("\nTeacher not found");
+      if (found && confirmed) {
+         teachers.remove(deleteTeacher);
+         System.out.println("\nTeacher deleted successfully!");
+      } else if (found) {
+         System.out.println("\nTeacher deletion cancelled!");
+      } else {
+         System.out.println("\nTeacher not found!");
       }
    }
 
