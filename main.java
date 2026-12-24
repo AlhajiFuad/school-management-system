@@ -250,8 +250,8 @@ class Main {
    static void searchStudent(Scanner scanner) {
 
       System.out.println("\n===== SEARCH STUDENT =====");
+
       System.out.print("Enter Student ID: ");
-      // scanner.nextLine();
       String searchId = scanner.nextLine();
 
       boolean found = false;
@@ -322,6 +322,8 @@ class Main {
       System.out.print("Enter Student ID to delete: ");
       String deleteId = scanner.nextLine();
       boolean found = false;
+      boolean confirmed = false;
+      Student deleteStudent = null;
 
       for (Student student : students) {
          if (student.getStudentId().equalsIgnoreCase(deleteId)) {
@@ -330,17 +332,22 @@ class Main {
             System.out.print("\nAre you sure you want to delete this student? (yes/no): ");
             String confirm = scanner.nextLine();
             if (confirm.equalsIgnoreCase("yes")) {
-               students.remove(student); // modifying the student(arr) in a loop can be risky
-               System.out.println("\nStudent deleted successfully!");
+               confirmed = true;
+               deleteStudent = student;
                break;
             } else {
-               System.out.println("\nStudent deletion cancelled!");
+               System.out.println("");
                break;
             }
          }
 
       }
-      if (!found) {
+      if (found && confirmed) {
+         students.remove(deleteStudent);
+         System.out.println("\nStudent deleted successfully!");
+      } else if (found) {
+         System.out.println("\nStudent deletion cancelled!");
+      } else {
          System.out.println("\nStudent not found");
       }
    }
