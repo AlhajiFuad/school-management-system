@@ -318,7 +318,7 @@ class Main {
    public static void deleteStudent(Scanner scanner) {
 
       System.out.println("\n===== DELETE STUDENT =====");
-      // scanner.nextLine();
+
       System.out.print("Enter Student ID to delete: ");
       String deleteId = scanner.nextLine();
       boolean found = false;
@@ -354,17 +354,17 @@ class Main {
 
    static public int teacherMenu(Scanner scanner) {
 
-      System.out.println("==============================");
+      System.out.println("\n==============================");
       System.out.println("    TEACHER MANAGEMENT");
-      System.out.println("==============================");
-      System.out.println();
+      System.out.println("==============================\n");
+
       System.out.println("1. Register Teacher");
       System.out.println("2. View All Teachers");
       System.out.println("3. Search Teacher");
       System.out.println("4. Update Teacher");
       System.out.println("5. Delete Teacher");
       System.out.println("6. Back to Main Menu");
-      System.out.println("==============================");
+      System.out.println("==============================\n");
       System.out.print("Enter your choice: ");
       return getValidChoice(scanner, 1, 6);
    }
@@ -375,9 +375,9 @@ class Main {
       System.out.println("Enter Teacher ID: ");
       String teacherId = scanner.nextLine();
       boolean exists;
-      
-      do { 
-          exists = false;
+
+      do {
+         exists = false;
 
          for (Teacher teacher : teachers) {
             if (teacher.getTeacherId().equalsIgnoreCase(teacherId)) {
@@ -451,6 +451,7 @@ class Main {
    }
 
    static void updateTeacher(Scanner scanner) {
+      System.out.println("\n===== UPDATE TEACHER =====");
       System.out.println("Enter Teacher ID to update: ");
       String searchId = scanner.nextLine();
 
@@ -502,7 +503,7 @@ class Main {
 
    static void deleteTeacher(Scanner scanner) {
       System.out.println("\n===== DELETE TEACHER =====");
-      // scanner.nextLine();
+
       System.out.print("Enter Teacher ID to delete: ");
       String deleteId = scanner.nextLine();
       boolean found = false;

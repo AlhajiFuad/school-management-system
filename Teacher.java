@@ -1,8 +1,5 @@
 
-
 public class Teacher {
-
-    // Scanner scanner = new Scanner(System.in);
 
     // Teacher Information
     private String teacherId;

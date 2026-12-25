@@ -15,7 +15,6 @@ public class Student {
         this.gender = gender;
         this.studentClass = studentClass;
     }
-    
 
     public void displayStudentInformation() {
 
