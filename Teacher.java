@@ -1,7 +1,6 @@
 
 public class Teacher {
 
-    // Teacher Information
     private String teacherId;
     private String fullName;
     private int age;

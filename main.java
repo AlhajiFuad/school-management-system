@@ -12,8 +12,6 @@ class Main {
       Scanner scanner = new Scanner(System.in);
       int choice;
 
-      // Student stu1 = new Student("STU001", "Christian Opoku", 24, "Male", "JHS 3");
-
       welcome();
 
       do {

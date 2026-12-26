@@ -1,7 +1,5 @@
 public class Student {
 
-    // Student Information
-
     private String studentId;
     private String fullName;
     private int age;
